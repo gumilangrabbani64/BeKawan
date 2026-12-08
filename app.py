@@ -15,8 +15,16 @@ app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(exist_ok=True)
+SOURCE_DATA_DIR = BASE_DIR / "data"
+
+# Vercel menyediakan filesystem aplikasi yang read-only.
+# Data runtime disalin ke /tmp agar proses baca/tulis tidak menyebabkan HTTP 500.
+if os.environ.get("VERCEL"):
+    DATA_DIR = Path("/tmp/bekawan_data")
+else:
+    DATA_DIR = SOURCE_DATA_DIR
+
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 LOCK = RLock()
 
@@ -64,6 +72,15 @@ def write_data(entity, data):
 
 
 def initialize_files():
+    # Ambil data awal dari repository pada cold start Vercel.
+    # File runtime tetap berada di /tmp, bukan di direktori aplikasi yang read-only.
+    if os.environ.get("VERCEL") and SOURCE_DATA_DIR.exists():
+        for entity in FILES:
+            source = SOURCE_DATA_DIR / f"{entity}.json"
+            destination = FILES[entity]
+            if source.exists() and not destination.exists():
+                destination.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+
     for entity in FILES:
         if not FILES[entity].exists():
             write_data(entity, [])
@@ -413,6 +430,39 @@ def index():
         return redirect(url_for("login"))
 
     return render_template("index.html", user=session["user"])
+
+
+
+# HALAMAN PROFIL ANGGOTA KELOMPOK
+@app.route("/profil")
+def profil():
+    anggota = [
+        {
+            "nama": "Fadhlurrahman Azra",
+            "nim": "103012400127",
+            "kelas": "IF-48-12",
+            "peran": "Cloud Architecture & Documentation"
+        },
+        {
+            "nama": "Gumilang Abdillah Rabbani",
+            "nim": "103012400267",
+            "kelas": "IF-48-12",
+            "peran": "Backend Developer & PaaS Deployment"
+        },
+        {
+            "nama": "Dillah Emeylia Putri",
+            "nim": "103012430061",
+            "kelas": "IF-48-12",
+            "peran": "UI/UX Design & Frontend Developer"
+        },
+        {
+            "nama": "Nayla Ghumaisha",
+            "nim": "103012400012",
+            "kelas": "IF-48-12",
+            "peran": "System Testing & Data Management"
+        }
+    ]
+    return render_template("profil.html", anggota=anggota)
 
 
 # DASHBOARD
