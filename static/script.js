@@ -105,6 +105,7 @@ function showPage(page) {
   $("breadcrumbPage").textContent =
     page === "area_parkir" ? "Area Parkir" :
     page === "data_parkir" ? "Data Parkir" :
+    page === "profil_anggota" ? "Profil Anggota" :
     page.charAt(0).toUpperCase() + page.slice(1);
 
   $("sidebar").classList.remove("open");
