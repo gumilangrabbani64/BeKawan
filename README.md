@@ -1,69 +1,64 @@
-# ParkirTULT
+# ParkirTULT — Sistem Informasi Parkir Motor TULT
 
-Aplikasi web simulasi pengelolaan parkir motor mahasiswa TULT.
+Kelompok **BeKawan** · Kelas **IF-48-12** · Universitas Telkom
+
+Aplikasi web pengelolaan parkir motor mahasiswa TULT dengan backend Flask dan antarmuka dashboard responsif.
 
 ## Teknologi
 - Backend: Python Flask
 - Frontend: HTML, CSS, JavaScript
-- Penyimpanan: file JSON (tanpa database)
+- Autentikasi: Flask session dan password hash
+- Data prototipe: file JSON
 
 ## Fitur
-- Dashboard kapasitas parkir
-- CRUD Mahasiswa, Kendaraan, AreaParkir, dan DataParkir
+- Dashboard kapasitas parkir dan aktivitas terbaru
+- Profil anggota kelompok
+- Login dan registrasi
+- CRUD mahasiswa, kendaraan, area parkir, dan transaksi
 - Parkir masuk menggunakan NIM
 - Parkir keluar menggunakan NIM
-- Riwayat parkir
-- REST API
+- Riwayat parkir dan REST API
 
-## Menjalankan di Windows (VS Code)
+## Menjalankan secara lokal (Windows / VS Code)
 
-1. Unduh kode:
+1. Clone repository:
    ```powershell
    git clone https://github.com/gumilangrabbani64/BeKawan.git
+   cd BeKawan
    ```
-2. Buka folder `BeKawan` di VS Code.
-3. Pastikan Python sudah terpasang. Periksa lewat terminal:
+2. Buat dan aktifkan virtual environment:
    ```powershell
-   python --version
-   ```
-4. Buat virtual environment:
-   ```powershell
-   python -m venv venv
-   ```
-5. Aktifkan virtual environment:
-   ```powershell
-   .\venv\Scripts\Activate.ps1
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
    Jika PowerShell memblokir aktivasi, jalankan:
    ```powershell
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-   .\venv\Scripts\Activate.ps1
+   .\.venv\Scripts\Activate.ps1
    ```
-6. Install Flask:
+3. Install dependency dan jalankan:
    ```powershell
    pip install -r requirements.txt
-   ```
-7. Jalankan aplikasi:
-   ```powershell
    python app.py
    ```
-8. Buka browser ke:
-   http://127.0.0.1:5000
+4. Buka http://127.0.0.1:5000 lalu buat akun di halaman Register.
 
-## Akun dan data
-Buat akun lewat halaman `/register`. Daftar NIM contoh ada di `data/mahasiswa.json`.
+## Deploy ke Vercel
 
-## Konfigurasi
-- `SECRET_KEY`: kunci sesi. Wajib diisi saat deploy. Jika kosong, kunci acak dibuat tiap start.
-- `FLASK_DEBUG=1`: mode debug, hanya untuk komputer sendiri.
+Repository ini terhubung ke project Vercel **be-kawan**. Setiap push ke branch `main` memicu deployment production otomatis.
 
-## Tes
-```
-python -m unittest -v
-```
+Konfigurasi deployment berada di `vercel.json` dan menggunakan Python runtime untuk menjalankan `app.py`.
 
-## File JSON
-Data disimpan di folder `data/`. Jangan menghapus file JSON saat aplikasi sedang digunakan. Untuk mengembalikan data awal, hentikan aplikasi lalu hapus file JSON yang ingin di-reset; jalankan kembali `python app.py`.
+Atur environment variable berikut di Vercel → Project Settings → Environment Variables:
+- `SECRET_KEY`: string acak panjang dan rahasia untuk menandatangani session Flask. Gunakan nilai yang sama untuk Production dan Preview bila keduanya dipakai.
+
+Jangan menyimpan nilai rahasia di repository atau membagikannya di chat.
+
+## Batasan penyimpanan pada Vercel
+
+Di Vercel, filesystem aplikasi bersifat sementara dan hanya direktori `/tmp` yang dapat ditulis. Aplikasi menyalin file JSON awal ke `/tmp/bekawan_data` saat instance mulai agar operasi tidak gagal karena direktori aplikasi read-only.
+
+**Data yang ditulis ke file JSON di `/tmp` tidak dijamin permanen atau konsisten antar-instance/serverless invocation.** Untuk penggunaan multi-pengguna dan penyimpanan permanen, ganti penyimpanan JSON dengan database terkelola (misalnya PostgreSQL atau Vercel-compatible database). Jangan gunakan data demo untuk data penting.
 
 ## API utama
 - `GET /api/dashboard`
@@ -79,6 +74,7 @@ Data disimpan di folder `data/`. Jangan menghapus file JSON saat aplikasi sedang
 - `POST /api/parkir/keluar`
 - `GET /api/lookup/mahasiswa?nim=...`
 - `GET /api/riwayat`
+- `GET /api/health`
 
-## Catatan
-Aplikasi ini merupakan prototipe pembelajaran. Server Flask debug hanya untuk pengembangan lokal, bukan untuk deployment produksi. Jika dijalankan di beberapa server, file JSON lokal tidak otomatis tersinkronisasi antar-server.
+## Pengembangan lokal
+Gunakan `FLASK_DEBUG=1` hanya di komputer lokal. Jangan aktifkan Flask debug di deployment publik.
