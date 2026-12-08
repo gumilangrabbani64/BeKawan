@@ -18,12 +18,16 @@ let cached = {
 };
 
 async function api(url, options = {}) {
+  const headers = new Headers(options.headers || {});
+
+  if (options.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
   const response = await fetch(url, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
+    headers,
+    credentials: "same-origin"
   });
 
   const text = await response.text();
@@ -38,6 +42,11 @@ async function api(url, options = {}) {
   }
 
   if (!response.ok || result.success === false) {
+    if (response.status === 401) {
+      window.location.href = "/login";
+      throw new Error("Sesi login berakhir. Silakan login kembali.");
+    }
+
     throw new Error(result.message || "Terjadi kesalahan.");
   }
 
