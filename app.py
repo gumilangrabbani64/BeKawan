@@ -439,7 +439,7 @@ def profil():
     anggota = [
         {
             "nama": "Fadhlurrahman Azra",
-            "nim": "103012400127",
+            "nim": "1103012400127",
             "kelas": "IF-48-12",
             "peran": "Cloud Architecture & Documentation"
         },
