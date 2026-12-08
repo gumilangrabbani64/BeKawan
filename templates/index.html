@@ -27,11 +27,9 @@
       <button class="nav-item" data-page="riwayat"><span class="nav-icon">◷</span>Riwayat Parkir</button>
     </nav>
 
-    <div class="side-label management-label">INFORMASI</div>
+    <div class="side-label management-label">TIM PENGEMBANG</div>
     <nav class="nav-menu">
-      <a class="nav-item" href="{{ url_for('profil') }}" style="text-decoration:none;">
-        <span class="nav-icon">♙</span>Profil Kelompok
-      </a>
+      <button class="nav-item" data-page="profil_anggota"><span class="nav-icon">👥</span>Profil Anggota</button>
     </nav>
 
     <div class="side-label management-label">MANAJEMEN DATA</div>
@@ -311,6 +309,56 @@
           </table>
         </div>
       </section>
+    </section>
+    <section class="page" id="page-profil_anggota">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">TIM BEKAWAN · TUGAS 12 PAAS</div>
+          <h1>Profil Anggota Kelompok</h1>
+          <p>Kelompok BeKawan · Kelas IF-48-12 · Program Studi S1 Informatika · Universitas Telkom</p>
+        </div>
+        <span class="pill pill-blue">CAK3EAB3 · Dosen: SRN</span>
+      </div>
+
+      <section class="panel team-banner" style="margin-bottom:20px;">
+        <div class="team-banner-content">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">INFORMASI PROYEK</div>
+            <h2 style="margin:0 0 6px;color:#132B4A;">ParkirTULT — Smart Parking System</h2>
+            <p style="margin:0;color:#52637a;font-size:14px;">
+              Aplikasi manajemen parkir motor kampus TULT yang di-deploy pada layanan PaaS <strong>Vercel</strong> untuk memenuhi Tugas 12 Mata Kuliah Komputasi Awan dan Terdistribusi.
+            </p>
+          </div>
+          <div class="team-stats">
+            <div class="team-stat-pill"><span>Kelompok</span><b>BeKawan</b></div>
+            <div class="team-stat-pill"><span>Kelas</span><b>IF-48-12</b></div>
+            <div class="team-stat-pill"><span>Anggota</span><b>4 Mahasiswa</b></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="member-grid">
+        <article class="panel member-card">
+          <div class="member-header"><div class="member-avatar">FA</div><div><h3>Fadhlurrahman Azra</h3><span class="member-nim">NIM: 103012400127</span></div></div>
+          <div class="member-meta"><span class="pill pill-blue">S1 Informatika</span><span class="status-badge done">Kontribusi: 25%</span></div>
+          <p class="member-desc">Perancangan arsitektur sistem, pengelolaan data master mahasiswa &amp; transaksi parkir, serta pengujian deployment.</p>
+        </article>
+        <article class="panel member-card">
+          <div class="member-header"><div class="member-avatar">GA</div><div><h3>Gumilang Abdillah Rabbani</h3><span class="member-nim">NIM: 103012400267</span></div></div>
+          <div class="member-meta"><span class="pill pill-blue">S1 Informatika</span><span class="status-badge done">Kontribusi: 25%</span></div>
+          <p class="member-desc">Pengembangan backend &amp; integrasi repositori GitHub, manajemen endpoint API, serta konfigurasi PaaS Vercel.</p>
+        </article>
+        <article class="panel member-card">
+          <div class="member-header"><div class="member-avatar">DE</div><div><h3>Dillah Emeylia Putri</h3><span class="member-nim">NIM: 103012430061</span></div></div>
+          <div class="member-meta"><span class="pill pill-blue">S1 Informatika</span><span class="status-badge done">Kontribusi: 25%</span></div>
+          <p class="member-desc">Desain antarmuka UI/UX ParkirTULT, pengembangan halaman dashboard, deployment PaaS Vercel, serta dokumentasi sistem.</p>
+        </article>
+        <article class="panel member-card">
+          <div class="member-header"><div class="member-avatar">NG</div><div><h3>Nayla Ghumaisha</h3><span class="member-nim">NIM: 103012400012</span></div></div>
+          <div class="member-meta"><span class="pill pill-blue">S1 Informatika</span><span class="status-badge done">Kontribusi: 25%</span></div>
+          <p class="member-desc">Pengembangan fitur front-end interaktif, validasi alur parkir masuk/keluar, dan pengujian aksesibilitas web.</p>
+        </article>
+      </div>
     </section>
   </main>
 </div>
