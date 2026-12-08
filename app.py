@@ -439,27 +439,27 @@ def profil():
     anggota = [
         {
             "nama": "Fadhlurrahman Azra",
-            "nim": "1103012400127",
+            "nim": "103012400127",
             "kelas": "IF-48-12",
-            "peran": "Cloud Architecture & Documentation"
+            "peran": "Anggota Kelompok"
         },
         {
             "nama": "Gumilang Abdillah Rabbani",
             "nim": "103012400267",
             "kelas": "IF-48-12",
-            "peran": "Backend Developer & PaaS Deployment"
+            "peran": "Anggota Kelompok"
         },
         {
             "nama": "Dillah Emeylia Putri",
             "nim": "103012430061",
             "kelas": "IF-48-12",
-            "peran": "UI/UX Design & Frontend Developer"
+            "peran": "Anggota Kelompok"
         },
         {
             "nama": "Nayla Ghumaisha",
             "nim": "103012400012",
             "kelas": "IF-48-12",
-            "peran": "System Testing & Data Management"
+            "peran": "Anggota Kelompok"
         }
     ]
     return render_template("profil.html", anggota=anggota)
