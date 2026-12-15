@@ -8,6 +8,10 @@ from functools import wraps
 import json
 import os
 import secrets
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 # Tanpa SECRET_KEY, kunci acak dibuat tiap start (semua sesi logout saat restart).
@@ -15,7 +19,6 @@ app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = bool(os.environ.get("VERCEL"))
 
-BASE_DIR = Path(__file__).resolve().parent
 SOURCE_DATA_DIR = BASE_DIR / "data"
 
 # Vercel menyediakan filesystem aplikasi yang read-only.
