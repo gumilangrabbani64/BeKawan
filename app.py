@@ -14,10 +14,19 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
-# Tanpa SECRET_KEY, kunci acak dibuat tiap start (semua sesi logout saat restart).
-app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = bool(os.environ.get("VERCEL"))
+
+# Di Vercel, SECRET_KEY wajib diatur agar sesi konsisten antar-instance.
+# Untuk pengembangan lokal, kunci acak dapat digunakan sebagai fallback.
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if os.environ.get("VERCEL") and not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY belum diatur. Tambahkan di Vercel Project Settings.")
+
+app.secret_key = SECRET_KEY or secrets.token_hex(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=bool(os.environ.get("VERCEL")),
+)
 
 SOURCE_DATA_DIR = BASE_DIR / "data"
 
