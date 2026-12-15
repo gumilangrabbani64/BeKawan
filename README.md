@@ -6,7 +6,8 @@ Aplikasi web pengelolaan parkir motor mahasiswa TULT dengan backend Flask dan an
 
 ## Teknologi
 - Backend: Python Flask
-- Frontend: HTML, CSS, JavaScript
+- Frontend: HTML, CSS, JavaScript (vanilla, tanpa library eksternal)
+- Manifest dependency JavaScript: `package.json` (tidak ada package npm tambahan yang diperlukan)
 - Autentikasi: Flask session dan password hash
 - Data prototipe: file JSON
 
@@ -49,7 +50,7 @@ Aplikasi web pengelolaan parkir motor mahasiswa TULT dengan backend Flask dan an
    pip install -r requirements.txt
    python app.py
    ```
-4. Buka http://127.0.0.1:5000 lalu buat akun di halaman Register.
+5. Buka http://127.0.0.1:5000 lalu buat akun di halaman Register.
 
 ## Deploy ke Vercel
 
