@@ -2,7 +2,7 @@ name: Quality checks
 
 on:
   push:
-    branches: [main, quality-improvements]
+    branches: [main]
   pull_request:
     branches: [main]
 
