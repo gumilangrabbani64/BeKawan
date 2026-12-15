@@ -1,0 +1,12 @@
+{
+  "name": "bekawan-parking-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend vanilla JavaScript untuk aplikasi ParkirTULT BeKawan",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check static/script.js"
+  }
+}
