@@ -52,6 +52,10 @@ Aplikasi web pengelolaan parkir motor mahasiswa TULT dengan backend Flask dan an
    ```
 5. Buka http://127.0.0.1:5000 lalu buat akun di halaman Register.
 
+### Pemeriksaan dan pengujian
+
+Install dependency pengembangan dengan `pip install -r requirements-dev.txt`, periksa JavaScript dengan `npm run check`, lalu jalankan pengujian backend menggunakan `python -m pytest -q`. GitHub Actions juga menjalankan pemeriksaan ini pada setiap push dan pull request.
+
 ## Deploy ke Vercel
 
 Repository ini terhubung ke project Vercel **be-kawan**. Setiap push ke branch `main` memicu deployment production otomatis.
@@ -59,7 +63,9 @@ Repository ini terhubung ke project Vercel **be-kawan**. Setiap push ke branch `
 Konfigurasi deployment berada di `vercel.json` dan menggunakan Python runtime untuk menjalankan `app.py`.
 
 Atur environment variable berikut di Vercel → Project Settings → Environment Variables:
-- `SECRET_KEY`: string acak panjang dan rahasia untuk menandatangani session Flask. Di Vercel, isi melalui Project Settings → Environment Variables. Untuk lokal, simpan di file `.env` (file ini tidak diunggah ke GitHub). Gunakan nilai yang sama untuk Production dan Preview bila keduanya dipakai.
+- `SECRET_KEY`: wajib diisi dengan string acak panjang dan rahasia untuk menandatangani session Flask. Buat dengan `python -c "import secrets; print(secrets.token_hex(32))"`. Tambahkan untuk Production dan Preview jika keduanya digunakan. Aplikasi menghentikan startup di Vercel jika variabel ini belum diatur.
+
+Untuk lokal, simpan nilai tersebut di file `.env` (file ini tidak diunggah ke GitHub).
 
 Jangan menyimpan nilai rahasia di repository atau membagikannya di chat.
 
@@ -67,7 +73,7 @@ Jangan menyimpan nilai rahasia di repository atau membagikannya di chat.
 
 Di Vercel, filesystem aplikasi bersifat sementara dan hanya direktori `/tmp` yang dapat ditulis. Aplikasi menyalin file JSON awal ke `/tmp/bekawan_data` saat instance mulai agar operasi tidak gagal karena direktori aplikasi read-only.
 
-**Data yang ditulis ke file JSON di `/tmp` tidak dijamin permanen atau konsisten antar-instance/serverless invocation.** Untuk penggunaan multi-pengguna dan penyimpanan permanen, ganti penyimpanan JSON dengan database terkelola (misalnya PostgreSQL atau Vercel-compatible database). Jangan gunakan data demo untuk data penting.
+**Penting:** data yang ditulis ke file JSON di `/tmp` tidak dijamin permanen atau konsisten antar-instance/serverless invocation. Penggunaan `/tmp` hanya mencegah error penulisan pada filesystem read-only; ini bukan penyimpanan permanen. Untuk penggunaan multi-pengguna dan data penting, aplikasi harus dihubungkan ke database terkelola (misalnya PostgreSQL). Integrasi database belum diaktifkan karena kredensial harus dibuat dan disediakan oleh pemilik project. Jangan gunakan data demo untuk data penting.
 
 ## API utama
 - `GET /api/dashboard`
